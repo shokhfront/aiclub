@@ -1,0 +1,16 @@
+{
+  "name": "aicodeclub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI & Code Club — 3D motion educational platform for Uzbek students",
+  "scripts": {
+    "install:all": "npm --prefix apps/api install && npm --prefix apps/web install",
+    "seed": "npm --prefix apps/api run prisma:seed",
+    "seed:demo": "npm --prefix apps/api run prisma:seed:demo",
+    "build": "npm --prefix apps/api run build && npm --prefix apps/web run build",
+    "dev": "concurrently -n api,web -c blue,cyan \"npm --prefix apps/api run dev\" \"npm --prefix apps/web run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -1,0 +1,16 @@
+node_modules
+dist
+build
+.vite
+coverage
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+.turbo
+.vercel
+.cloud-attachments
+.freebuff
+*.db
+*.db-journal
