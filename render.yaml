@@ -4,7 +4,8 @@ services:
     runtime: node
     plan: free
     rootDir: apps/api
-    buildCommand: npm ci && npm run prisma:generate && npx prisma db push --schema=prisma/schema.postgres.prisma && npm run build
+    healthCheckPath: /api/health
+    buildCommand: npm ci --include=dev && npx prisma generate --schema=prisma/schema.postgres.prisma && npx tsc && npx prisma db push --schema=prisma/schema.postgres.prisma && SEED_IF_EMPTY=1 npm run prisma:seed
     startCommand: npm start
     envVars:
       - key: NODE_ENV
@@ -15,11 +16,13 @@ services:
           property: connectionString
       - key: FRONTEND_URL
         value: https://shokhfront.github.io
+      - key: BACKEND_URL
+        value: https://aicodeclub-api.onrender.com
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET
         generateValue: true
-      # Optional: add SMTP_* values in the Render dashboard to send real emails.
+      # Optional: add SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_SECURE to send real emails.
 
 databases:
   - name: aicodeclub-db

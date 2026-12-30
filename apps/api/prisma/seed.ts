@@ -797,6 +797,10 @@ Tipk qo'y qua nabira **Typing Practice** bo'limida sizni kutmoqda — Penguin us
 ];
 
 export async function main() {
+  if (process.env.SEED_IF_EMPTY === '1' && (await prisma.user.count()) > 0) {
+    console.log('⏭️  Baza allaqachon to‘lgan — seed o‘tkazib yuborildi.');
+    return;
+  }
   console.log('🌱 Ma\u2019lumotlar bazasi to\u2019ldirilmoqda...');
 
   // Fresh start

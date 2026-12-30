@@ -20,7 +20,7 @@ jobs:
       - run: npm ci --prefix apps/web
       - run: npm run build --prefix apps/web
         env:
-          VITE_API_URL: https://aicodeclub-api.onrender.com/api
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://aicodeclub-api.onrender.com/api' }}
       - run: cp apps/web/dist/index.html apps/web/dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
