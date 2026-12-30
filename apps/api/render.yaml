@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: aicodeclub-api
+    runtime: node
+    plan: free
+    rootDir: apps/api
+    buildCommand: npm ci && npm run prisma:generate && npx prisma db push --schema=prisma/schema.postgres.prisma && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aicodeclub-db
+          property: connectionString
+      - key: FRONTEND_URL
+        value: https://shokhfront.github.io
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      # Optional: add SMTP_* values in the Render dashboard to send real emails.
+
+databases:
+  - name: aicodeclub-db
+    plan: free
